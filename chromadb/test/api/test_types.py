@@ -103,3 +103,15 @@ def test_embedding_function_results_format_when_response_is_invalid() -> None:
         from chromadb.api.types import normalize_embeddings
 
         normalize_embeddings(result)
+
+
+def test_validate_n_results_rejects_bool() -> None:
+    from chromadb.api.types import validate_n_results
+
+    with pytest.raises(ValueError):
+        validate_n_results(True)  # type: ignore[arg-type]
+
+    with pytest.raises(ValueError):
+        validate_n_results(False)  # type: ignore[arg-type]
+
+    assert validate_n_results(5) == 5
